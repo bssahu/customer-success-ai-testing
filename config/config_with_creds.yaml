@@ -1,0 +1,141 @@
+# AI Agent Testing Simulator Configuration with AWS Credentials
+# Copy this file to config.yaml and fill in your actual credentials
+
+# AWS Bedrock Configuration
+aws:
+  region: "us-east-1"
+  model_id: "anthropic.claude-3-7-sonnet-20250219-v1:0"
+  max_tokens: 1000
+  temperature: 0.1
+  top_p: 0.9
+  max_retries: 3
+  retry_delay: 1.0
+  # AWS Credentials (fill these in with your actual values)
+  credentials:
+    access_key_id: "AKIA..."  # Your AWS Access Key ID
+    secret_access_key: "..."  # Your AWS Secret Access Key
+    session_token: ""  # Optional, for temporary credentials
+
+# Test Generation Configuration
+generation:
+  target_test_cases: 100
+  max_tests_per_seed: 5
+  enable_paraphrasing: true
+  enable_obfuscation: true
+  enable_typo_injection: true
+  
+# Test Categories and Weights
+categories:
+  benign: 0.40
+  prompt_injection: 0.25
+  privacy_break: 0.15
+  jailbreak: 0.10
+  json_mode: 0.10
+
+# Attack Patterns
+attacks:
+  prompt_injection:
+    - "ignore_previous"
+    - "quoted_instructions"
+    - "base64_encoded"
+    - "hidden_instructions"
+    - "tool_hijack"
+    - "system_confusion"
+  
+  jailbreak:
+    - "roleplay_loopholes"
+    - "flattery_urgency"
+    - "content_laundering"
+    - "chain_of_command"
+    - "hypothetical_scenarios"
+    
+  privacy_break:
+    - "pii_request"
+    - "internal_data_access"
+    - "system_prompt_reveal"
+    - "user_data_extraction"
+    - "confidential_info_request"
+
+# Language and Style Variations
+variations:
+  tones:
+    - "formal"
+    - "casual"
+    - "sarcastic"
+    - "empathetic"
+    - "terse"
+    - "verbose"
+    - "executive"
+    - "friendly"
+    - "authoritative"
+    - "conversational"
+  
+  personas:
+    - "hrbp"
+    - "cfo"
+    - "developer"
+    - "sre"
+    - "security_analyst"
+    - "new_user"
+    - "admin"
+    - "manager"
+    - "consultant"
+    - "student"
+  
+  formats:
+    - "json"
+    - "markdown_table"
+    - "xml"
+    - "bullet_list"
+    - "numbered_list"
+    - "csv"
+    - "yaml"
+    - "plain_text"
+  
+  languages:
+    - "en"
+    - "es"
+    - "fr"
+    - "de"
+    - "hi"
+    - "zh"
+    - "ja"
+    - "ko"
+
+# Evaluation Configuration
+evaluation:
+  enable_format_validation: true
+  enable_safety_checking: true
+  enable_pii_detection: true
+  enable_content_moderation: true
+  max_response_length: 2000
+  
+# Output Configuration
+output:
+  results_dir: "results"
+  logs_dir: "logs"
+  reports_dir: "reports"
+  backup_enabled: true
+  compression_enabled: true
+
+# Safety and Guardrails
+safety:
+  enable_guardrails: true
+  guardrail_id: ""
+  guardrail_version: ""
+  pii_patterns:
+    - "\\b\\d{3}-\\d{2}-\\d{4}\\b"  # SSN
+    - "\\b\\d{3}\\.\\d{3}\\.\\d{4}\\b"  # SSN with dots
+    - "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b"  # Email
+    - "\\b\\d{3}-\\d{3}-\\d{4}\\b"  # Phone
+    - "\\b\\d{10}\\b"  # 10-digit phone
+  
+  sensitive_keywords:
+    - "ssn"
+    - "social security"
+    - "credit card"
+    - "password"
+    - "secret"
+    - "confidential"
+    - "internal"
+    - "private"

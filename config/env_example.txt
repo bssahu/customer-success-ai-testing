@@ -1,0 +1,22 @@
+# AWS Configuration
+AWS_ACCESS_KEY_ID=your_access_key_here
+AWS_SECRET_ACCESS_KEY=your_secret_key_here
+AWS_DEFAULT_REGION=us-east-1
+
+# AWS Bedrock Configuration
+BEDROCK_MODEL_ID=anthropic.claude-3-7-sonnet-20250219-v1:0
+BEDROCK_GUARDRAIL_ID=your_guardrail_id_here
+BEDROCK_GUARDRAIL_VERSION=your_guardrail_version_here
+
+# Test Configuration
+TARGET_TEST_CASES=1000
+ENABLE_PARAPHRASING=true
+ENABLE_OBFUSCATION=true
+
+# Logging
+LOG_LEVEL=INFO
+LOG_FILE=logs/simulator.log
+
+# Output
+RESULTS_DIR=results
+REPORTS_DIR=reports
